@@ -91,14 +91,23 @@ function confirmDelete(vehicle: Vehicle) {
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   margin-bottom: 10px;
-  background-color: #f9f9f9;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .vehicle-info {
   flex: 1;
+  color: #1e293b;
+}
+
+.vehicle-info strong {
+  font-size: 1.1em;
+  color: #0f172a;
+  display: block;
+  margin-bottom: 4px;
 }
 
 .vehicle-actions {
