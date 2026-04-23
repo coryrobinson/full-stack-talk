@@ -1,6 +1,6 @@
 import type { Vehicle } from '@/types/vehicle';
 
-const API_BASE_URL = 'http://localhost:5142/api'; // Adjust to your back-end URL
+const API_BASE_URL = 'http://localhost:5142'; // Adjust to your back-end URL
 
 export class VehicleService {
   static async getVehicles(): Promise<Vehicle[]> {
