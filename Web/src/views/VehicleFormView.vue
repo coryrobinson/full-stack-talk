@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useVehicleStore } from '@/stores/vehicle';
 import type { Vehicle, VehicleType } from '@/types/vehicle';
@@ -58,16 +58,30 @@ const form = ref({
   licensePlate: '',
 });
 
-onMounted(() => {
+const loadVehicle = () => {
   const id = route.params.id as string;
   if (id) {
     isEditing.value = true;
     vehicleId.value = id;
     const vehicle = vehicleStore.vehicles.find(v => v.id === id);
     if (vehicle) {
-      form.value = { ...vehicle };
+      Object.assign(form.value, {
+        type: vehicle.type,
+        make: vehicle.make,
+        model: vehicle.model,
+        color: vehicle.color,
+        licensePlate: vehicle.licensePlate,
+      });
     }
   }
+};
+
+onMounted(() => {
+  loadVehicle();
+});
+
+watch(() => route.params.id, () => {
+  loadVehicle();
 });
 
 function submitForm() {
