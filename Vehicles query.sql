@@ -1,0 +1,7 @@
+SELECT TOP (1000) [Id]
+      ,[Type]
+      ,[Make]
+      ,[Model]
+      ,[Color]
+      ,[LicensePlate]
+  FROM [FullStackTalkDb].[dbo].[Vehicles]
