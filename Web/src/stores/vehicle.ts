@@ -55,7 +55,7 @@ export const useVehicleStore = defineStore('vehicle', {
         const newVehicle = await VehicleService.addVehicle(vehicle);
         this.vehicles.push(newVehicle);
         this.saveToStorage();
-      } catch (err) {
+      } catch {
         // Fall back to local storage
         const id = `local-${Date.now()}`;
         const localVehicle = { ...vehicle, id };
@@ -95,7 +95,7 @@ export const useVehicleStore = defineStore('vehicle', {
         await VehicleService.deleteVehicle(id);
         this.vehicles = this.vehicles.filter(v => v.id !== id);
         this.saveToStorage();
-      } catch (err) {
+      } catch {
         // Fall back to local storage
         this.vehicles = this.vehicles.filter(v => v.id !== id);
         this.saveToStorage();

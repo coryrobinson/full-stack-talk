@@ -36,7 +36,7 @@ export class VehicleService {
     if (!response.ok) {
       throw new Error('Failed to update vehicle');
     }
-    return response.json();
+    return { ...vehicle, id };
   }
 
   static async deleteVehicle(id: string): Promise<void> {

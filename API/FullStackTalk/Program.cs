@@ -53,7 +53,11 @@ app.MapPut("/vehicles/{id}", async (int id, Vehicle inputVehicle, AppDbContext d
 {
     var vehicle = await db.Vehicles.FindAsync(id);
     if (vehicle is null) return Results.NotFound();
-    vehicle = vehicle with { Type = inputVehicle.Type, Make = inputVehicle.Make, Model = inputVehicle.Model, Color = inputVehicle.Color, LicensePlate = inputVehicle.LicensePlate };
+    vehicle.Type = inputVehicle.Type;
+    vehicle.Make = inputVehicle.Make;
+    vehicle.Model = inputVehicle.Model;
+    vehicle.Color = inputVehicle.Color;
+    vehicle.LicensePlate = inputVehicle.LicensePlate;
     await db.SaveChangesAsync();
     return Results.NoContent();
 });
