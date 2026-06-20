@@ -1,0 +1,12 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vehicle logo">
+  <rect width="200" height="200" rx="24" ry="24" fill="#0f172a"/>
+  <rect x="28" y="92" width="144" height="52" rx="16" fill="#0ea5e9"/>
+  <path d="M46 92 L72 66 H128 L154 92 Z" fill="#38bdf8"/>
+  <rect x="72" y="96" width="56" height="28" rx="8" fill="#ffffff" opacity=".35"/>
+  <circle cx="66" cy="154" r="20" fill="#111827" stroke="#94a3b8" stroke-width="8"/>
+  <circle cx="134" cy="154" r="20" fill="#111827" stroke="#94a3b8" stroke-width="8"/>
+  <circle cx="66" cy="154" r="8" fill="#f8fafc"/>
+  <circle cx="134" cy="154" r="8" fill="#f8fafc"/>
+  <path d="M42 108 H158" stroke="#bfdbfe" stroke-width="6" stroke-linecap="round"/>
+  <path d="M62 86 Q72 74 88 74 T118 86" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+</svg>
