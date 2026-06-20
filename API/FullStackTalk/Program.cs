@@ -58,6 +58,7 @@ app.MapPut("/vehicles/{id}", async (int id, Vehicle inputVehicle, AppDbContext d
     vehicle.Model = inputVehicle.Model;
     vehicle.Color = inputVehicle.Color;
     vehicle.LicensePlate = inputVehicle.LicensePlate;
+    vehicle.OwnerName = inputVehicle.OwnerName;
     await db.SaveChangesAsync();
     return Results.NoContent();
 });

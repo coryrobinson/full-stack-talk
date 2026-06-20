@@ -18,6 +18,7 @@ describe('Vehicle Registration', () => {
       model: 'Civic',
       color: 'Blue',
       licensePlate: 'ABC123',
+      ownerName: 'Jane Smith',
     }
 
     // Verify the form is visible
@@ -29,6 +30,7 @@ describe('Vehicle Registration', () => {
     cy.get('#make').type(testVehicle.make)
     cy.get('#model').type(testVehicle.model)
     cy.get('#color').type(testVehicle.color)
+    cy.get('#ownerName').type(testVehicle.ownerName)
     cy.get('#licensePlate').type(testVehicle.licensePlate)
 
     // Submit the form
@@ -38,6 +40,7 @@ describe('Vehicle Registration', () => {
     cy.contains(testVehicle.make).should('be.visible')
     cy.contains(testVehicle.model).should('be.visible')
     cy.contains(testVehicle.color).should('be.visible')
+    cy.contains(testVehicle.ownerName).should('be.visible')
     cy.contains(testVehicle.licensePlate).should('be.visible')
 
     // Verify the table structure
@@ -46,14 +49,15 @@ describe('Vehicle Registration', () => {
   })
 
   it('should add multiple vehicles and verify all appear in the list', () => {
-    const vehicle1 = { type: 'car', make: 'Toyota', model: 'Camry', color: 'Silver', licensePlate: 'XYZ789' }
-    const vehicle2 = { type: 'truck', make: 'Ford', model: 'F-150', color: 'Red', licensePlate: 'DEF456' }
+    const vehicle1 = { type: 'car', make: 'Toyota', model: 'Camry', color: 'Silver', licensePlate: 'XYZ789', ownerName: 'John Doe' }
+    const vehicle2 = { type: 'truck', make: 'Ford', model: 'F-150', color: 'Red', licensePlate: 'DEF456', ownerName: 'Jane Doe' }
 
     // Add first vehicle
     cy.get('#type').select(vehicle1.type)
     cy.get('#make').type(vehicle1.make)
     cy.get('#model').type(vehicle1.model)
     cy.get('#color').type(vehicle1.color)
+    cy.get('#ownerName').type(vehicle1.ownerName)
     cy.get('#licensePlate').type(vehicle1.licensePlate)
     cy.contains('button', 'Add Vehicle').click()
 
@@ -65,6 +69,7 @@ describe('Vehicle Registration', () => {
     cy.get('#make').type(vehicle2.make)
     cy.get('#model').type(vehicle2.model)
     cy.get('#color').type(vehicle2.color)
+    cy.get('#ownerName').type(vehicle2.ownerName)
     cy.get('#licensePlate').type(vehicle2.licensePlate)
     cy.contains('button', 'Add Vehicle').click()
 
@@ -80,6 +85,7 @@ describe('Vehicle Registration', () => {
     cy.get('#make').type('Honda')
     cy.get('#model').type('Accord')
     cy.get('#color').type('Black')
+    cy.get('#ownerName').type('Alex Rivera')
     cy.get('#licensePlate').type('LKJ456')
     cy.contains('button', 'Add Vehicle').click()
 
@@ -87,6 +93,7 @@ describe('Vehicle Registration', () => {
     cy.get('#make').should('have.value', '')
     cy.get('#model').should('have.value', '')
     cy.get('#color').should('have.value', '')
+    cy.get('#ownerName').should('have.value', '')
     cy.get('#licensePlate').should('have.value', '')
   })
 

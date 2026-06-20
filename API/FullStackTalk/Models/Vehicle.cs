@@ -8,4 +8,5 @@ public record Vehicle
     public required string Model { get; set; }
     public required string Color { get; set; }
     public required string LicensePlate { get; set; }
+    public required string OwnerName { get; set; }
 }

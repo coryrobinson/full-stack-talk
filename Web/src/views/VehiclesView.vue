@@ -42,7 +42,11 @@
           </div>
 
           <div class="form-row">
-            <div class="form-group full-width">
+            <div class="form-group">
+              <label for="ownerName">Owner Name <span class="required">*</span></label>
+              <input id="ownerName" v-model="form.ownerName" type="text" placeholder="e.g., Jane Smith" required>
+            </div>
+            <div class="form-group">
               <label for="licensePlate">License Plate Number <span class="required">*</span></label>
               <input id="licensePlate" v-model="form.licensePlate" type="text" placeholder="E.G., ABC1234" required>
             </div>
@@ -71,6 +75,7 @@
             <div class="col col-make">Make</div>
             <div class="col col-model">Model</div>
             <div class="col col-color">Color</div>
+            <div class="col col-owner">Owner</div>
             <div class="col col-plate">License Plate</div>
             <div class="col col-actions">Actions</div>
           </li>
@@ -79,6 +84,7 @@
             <div class="col col-make">{{ vehicle.make }}</div>
             <div class="col col-model">{{ vehicle.model }}</div>
             <div class="col col-color">{{ vehicle.color }}</div>
+            <div class="col col-owner">{{ vehicle.ownerName }}</div>
             <div class="col col-plate">{{ vehicle.licensePlate }}</div>
             <div class="col col-actions">
               <button @click="editVehicle(vehicle)" class="btn-edit" title="Edit">✏️</button>
@@ -112,6 +118,7 @@ const form = ref({
   model: '',
   color: '',
   licensePlate: '',
+  ownerName: '',
 });
 
 onMounted(() => {
@@ -142,6 +149,7 @@ function cancelEdit() {
     model: '',
     color: '',
     licensePlate: '',
+    ownerName: '',
   };
 }
 
@@ -157,6 +165,7 @@ function submitForm() {
       model: '',
       color: '',
       licensePlate: '',
+      ownerName: '',
     };
   }
 }
@@ -368,7 +377,7 @@ function submitForm() {
 
 .vehicle-header-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1.2fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1.2fr 1fr;
   gap: 1rem;
   padding: 1rem;
   background: #f3f4f6;
@@ -382,7 +391,7 @@ function submitForm() {
 
 .vehicle-item {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1.2fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1.2fr 1fr;
   gap: 1rem;
   padding: 1rem;
   border-bottom: 1px solid #f3f4f6;
@@ -473,6 +482,10 @@ function submitForm() {
 
   .col-color::before {
     content: 'Color: ';
+  }
+
+  .col-owner::before {
+    content: 'Owner: ';
   }
 
   .col-plate::before {

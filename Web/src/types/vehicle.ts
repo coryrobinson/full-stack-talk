@@ -5,6 +5,7 @@ export interface Vehicle {
   model: string;
   color: string;
   licensePlate: string;
+  ownerName: string;
 }
 
 export type VehicleType = 'car' | 'truck' | 'van' | 'motorcycle' | 'other';
